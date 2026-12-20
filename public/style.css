@@ -85,3 +85,21 @@ summary { cursor: pointer; color: var(--blue); }
 .flip .back, .flip.open .front { display: none; } .flip.open .back { display: block; } .flip small { font-size: 15px; }
 .padhead { display: flex; justify-content: space-between; align-items: center; margin-top: 32px; }
 .pad { width: 100%; height: auto; border: 2px dashed #8b90b0; border-radius: 6px; background: #ffffffb0; touch-action: none; cursor: crosshair; }
+#rewards { margin-top: 32px; }
+.badges { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.badge { border: 2px dashed #8b90b0; border-radius: 14px; padding: 8px 10px; text-align: center; color: var(--dim); line-height: 24px; }
+.badge small { display: block; font-size: 13px; }
+.badge.got { border: 2px solid var(--ink); background: var(--note); color: var(--ink); transform: rotate(-1.5deg); }
+#battle { margin-top: 32px; }
+.bugs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 16px; }
+.bugcard { display: flex; flex-direction: column; align-items: center; padding: 10px 6px; line-height: 22px; }
+.bugcard small { color: var(--red); } .bugcard.caught { background: var(--note); }
+.bugcard:hover .critter { animation: wiggle .35s infinite alternate; }
+.arena { display: flex; align-items: center; justify-content: center; gap: 20px; margin-bottom: 16px; } .arena .bar { width: 220px; }
+.arena .critter { animation: wiggle .8s ease-in-out infinite alternate; }
+.arena.squish .critter { animation: squish .5s; } .arena.gloat .critter { animation: gloat .4s 3 alternate; }
+@keyframes wiggle { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+@keyframes squish { 40% { transform: scale(1.35, .4); } }
+@keyframes gloat { to { transform: translateY(-14px) scale(1.12); } }
+@media (max-width: 760px) { .bugs { grid-template-columns: repeat(2, 1fr); } .arena .bar { width: 150px; } }
+@media (prefers-reduced-motion: reduce) { .critter { animation: none !important; } }
