@@ -15,6 +15,7 @@ Building window: 20 Dec 2026, 22:30 IST to 27 Dec 2026, 22:30 IST.
 - A Bayesian model updates the probability of each rule after every answer and picks the next question to reduce uncertainty.
 - The prediction is sealed with a SHA-256 fingerprint before the student answers.
 - Answers are read by a small expression parser (no `eval`). Everything runs in the browser.
+- Study tools: habit dashboard, homework step checker (with optional photo reading), exam warm-up and printable practice sheet.
 
 ## Run it
 
@@ -59,6 +60,7 @@ These are optimistic: the simulated students follow exactly the rules the model 
 | 2026-12-20 22:53 | Redesign, clearer start page, homework step checker, exam checklist |
 | 2026-12-20 23:01 | Published to Firebase Hosting |
 | 2026-12-20 23:13 | Dashboard with habit map and practice, photo homework check |
+| 2026-12-20 23:18 | New design, exam warm-up, practice sheet, model explanation view |
 
 ## AI tools
 

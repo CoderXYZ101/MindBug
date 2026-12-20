@@ -72,7 +72,10 @@
             <p class="small">${Math.round(v * 100)}% likely, by the model</p>${s.history
               .filter(a => a.q.buggy[b] !== undefined && MB.same(a.value, a.q.buggy[b]))
               .slice(0, 2).map(a => `<p class="small">You wrote <b>${a.value}</b> for ${a.q.text}</p>`).join('')}</div>`).join('')
-        : '<p>No clear wrong rule found. Nice work.</p>'));
+        : '<p>No clear wrong rule found. Nice work.</p>') + `<details><summary>Why the model thinks this: all 8 rules</summary>${
+        Object.entries(MB.probabilities(s.history)).sort((a, b) => b[1] - a[1]).map(([b, v]) =>
+          `<div class="odds"><span>${MB.beliefs[b].name}</span><div class="meter"><i style="width:${Math.round(v * 100)}%"></i></div><span>${Math.round(v * 100)}%</span></div>`).join('')
+      }<p class="small">Each rule starts at 15%. A matching wrong answer raises it; a correct answer where the rule would fail lowers it.</p></details>`);
       await MB.button('Continue');
     }
   ];

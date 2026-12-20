@@ -3,32 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MindBug: stop losing marks to the same maths mistake</title>
+  <title>MindBug · Misconception diagnosis for school maths</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header><a class="logo" href="./"><span aria-hidden="true">🐞</span>Mind<b>Bug</b></a></header>
+  <header>
+    <a class="logo" href="./"><i></i>MindBug</a>
+    <nav><span>On-device</span><span>No sign-up</span><a href="https://github.com/CoderXYZ101/MindBug">Source</a></nav>
+  </header>
   <main id="app">
-    <h1>Stop losing marks to the <mark>same mistake</mark>.</h1>
-    <p class="lead">MindBug finds the wrong habit behind your maths errors, then helps you fix it before your exam. About 5 minutes.</p>
-
-    <div class="demo">
-      <p>You write <span class="ink">(x + 3)² = x² + 9</span></p>
-      <p>MindBug says: <b>you're doing it to each part separately.</b></p>
-      <p>So you might also write <span class="ink">√(9 + 16) = 7</span> <span class="small">(it's 5)</span></p>
-    </div>
-
-    <button id="start" class="primary">Find my mistake →</button>
-    <button id="checker" class="secondary">📷 Check my homework</button>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Misconception diagnosis · Algebra, fractions, powers, integers</p>
+        <h1>Find the rule behind your mistakes, not just the mistakes.</h1>
+        <p class="lead">A Bayesian model works out which of 8 faulty rules you follow, predicts your next wrong answer before you type it, then helps you remove the rule.</p>
+        <div class="actions">
+          <button id="start" class="primary">Run diagnosis</button>
+          <button id="checker" class="secondary">Check homework</button>
+        </div>
+        <p class="small">12 questions, about 5 minutes.</p>
+      </div>
+      <div class="panel" aria-label="Example result">
+        <p class="eyebrow">Example result</p>
+        <p><code>(x + 3)² → x² + 9</code></p>
+        <p class="small">Inferred rule: applies an operation to each part separately</p>
+        <div class="bar"><i style="width:96%"></i></div>
+        <p class="eyebrow">Sealed prediction, another topic</p>
+        <p><code>√(9 + 16) → 7</code> <span class="small">correct answer: 5</span></p>
+      </div>
+    </section>
     <div id="dash"></div>
-
-    <h2>What you get</h2>
-    <div class="steps">
-      <div><b>1</b><h3>Answer 12</h3><p>Short questions. No marks shown until the end.</p></div>
-      <div><b>2</b><h3>See your habit</h3><p>With your own answers as proof, and a sealed prediction to test it.</p></div>
-      <div><b>3</b><h3>Fix it</h3><p>A 10-second self-check to use in exams, and a retest.</p></div>
-    </div>
-    <p class="small">Runs on your device. No sign-up. Nothing is uploaded. In a test with 100 simulated students (not real people), the next-answer prediction hit 88% of the time.</p>
+    <section class="steps">
+      <div><b>01</b><h3>Diagnose</h3><p>Each question is chosen to reduce the model's uncertainty.</p></div>
+      <div><b>02</b><h3>Predict</h3><p>Your next answer is sealed with a SHA-256 fingerprint, then revealed.</p></div>
+      <div><b>03</b><h3>Repair</h3><p>A counter-example, a retest, an exam checklist and a practice sheet.</p></div>
+    </section>
+    <p class="small">In a test with 100 simulated students (not real people, 8% random slips), the next-answer prediction hit 88% of the time.</p>
   </main>
   <script src="js/expr.js"></script>
   <script src="js/questions.js"></script>
@@ -40,5 +50,6 @@
   <script src="js/lessons.js"></script>
   <script src="js/extras.js"></script>
   <script src="js/dashboard.js"></script>
+  <script src="js/tools.js"></script>
 </body>
 </html>
