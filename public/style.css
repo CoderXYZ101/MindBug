@@ -20,4 +20,5 @@ button.primary { display: block; width: 100%; margin-top: 14px; padding: 13px; b
 .seal { text-align: center; border: 2px dashed var(--accent); border-radius: 12px; padding: 10px; margin-bottom: 14px; }
 .seal code { color: var(--dim); font-size: 13px; }
 .hit { color: var(--good); } .miss { color: var(--bad); }
+ol { padding-left: 20px; margin: 0 0 12px; }
 .stats { display: flex; gap: 10px; } .stats div { flex: 1; text-align: center; } .stats b { display: block; font-size: 26px; }
