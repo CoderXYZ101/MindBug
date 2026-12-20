@@ -66,6 +66,7 @@ These are optimistic: the simulated students follow exactly the rules the model 
 | 2026-12-20 23:24 | New logo: a bug circled in red pen |
 | 2026-12-20 23:26 | Spot-the-mistake game, mistake cards, rough-work pad |
 | 2026-12-20 23:27 | Beat the Bug game, points, streak and badges |
+| 2026-12-20 23:28 | Back Yourself points game and two-player duel |
 
 ## AI tools
 

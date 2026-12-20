@@ -103,3 +103,7 @@ summary { cursor: pointer; color: var(--blue); }
 @keyframes gloat { to { transform: translateY(-14px) scale(1.12); } }
 @media (max-width: 760px) { .bugs { grid-template-columns: repeat(2, 1fr); } .arena .bar { width: 150px; } }
 @media (prefers-reduced-motion: reduce) { .critter { animation: none !important; } }
+#play { margin-top: 32px; }
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .modes .card { display: flex; flex-direction: column; justify-content: space-between; }
+.choices { flex-wrap: wrap; }
+@media (max-width: 760px) { .modes { grid-template-columns: 1fr; } }
