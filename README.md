@@ -4,6 +4,8 @@ Finds the wrong rule behind a student's maths mistakes, and predicts how it will
 
 ForgeHacks December 2026 · AI + Education · Solo
 
+**Live:** https://mindbug-forgehacks.web.app
+
 Building window: 20 Dec 2026, 22:30 IST to 27 Dec 2026, 22:30 IST.
 
 ## How it works
@@ -55,6 +57,7 @@ These are optimistic: the simulated students follow exactly the rules the model 
 | 2026-12-20 22:47 | Piece 6: fix-it lessons, retest, report and simulated accuracy test |
 | 2026-12-20 22:47 | Tested the full flow in a browser |
 | 2026-12-20 22:53 | Redesign, clearer start page, homework step checker, exam checklist |
+| 2026-12-20 23:01 | Published to Firebase Hosting |
 
 ## AI tools
 
