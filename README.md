@@ -61,6 +61,7 @@ These are optimistic: the simulated students follow exactly the rules the model 
 | 2026-12-20 23:01 | Published to Firebase Hosting |
 | 2026-12-20 23:13 | Dashboard with habit map and practice, photo homework check |
 | 2026-12-20 23:18 | New design, exam warm-up, practice sheet, model explanation view |
+| 2026-12-20 23:22 | Marked exercise-book design with handwriting and red pen |
 
 ## AI tools
 
