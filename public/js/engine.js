@@ -60,7 +60,7 @@
   MB.steps = [
     async function diagnose(s) {
       for (let i = 0; i < MB.QUESTIONS; i++) {
-        s.history.push(await MB.ask(MB.nextTemplate(s.history), `Question ${i + 1} of ${MB.QUESTIONS}`));
+        s.history.push(await MB.ask(MB.nextTemplate(s.history, MB.diagnosisPool && MB.diagnosisPool(s.history)), `Question ${i + 1} of ${MB.QUESTIONS}`));
       }
     },
     async function results(s) {
