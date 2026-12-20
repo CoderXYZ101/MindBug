@@ -63,6 +63,7 @@ These are optimistic: the simulated students follow exactly the rules the model 
 | 2026-12-20 23:18 | New design, exam warm-up, practice sheet, model explanation view |
 | 2026-12-20 23:22 | Marked exercise-book design with handwriting and red pen |
 | 2026-12-20 23:23 | Make browsers load the newest version straight away |
+| 2026-12-20 23:24 | New logo: a bug circled in red pen |
 
 ## AI tools
 
