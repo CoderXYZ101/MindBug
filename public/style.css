@@ -1,0 +1,23 @@
+:root { --bg:#0f1224; --card:#181c36; --text:#eef0ff; --dim:#a4a9cc; --accent:#8b7cff; --good:#3ddc97; --bad:#ff6b81; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: radial-gradient(1200px 600px at 50% -10%, #262b57, var(--bg)) fixed; color: var(--text); font: 17px/1.55 "Segoe UI", system-ui, sans-serif; padding: 18px; min-height: 100vh; }
+header { max-width: 620px; margin: 0 auto 16px; }
+.logo { font-size: 22px; font-weight: 700; } .logo b { color: var(--accent); }
+main { max-width: 620px; margin: 0 auto; background: var(--card); border: 1px solid #2c3158; border-radius: 18px; padding: 28px; box-shadow: 0 20px 60px #0006; }
+h1 { font-size: 30px; line-height: 1.25; margin-bottom: 14px; } h1 em { color: var(--accent); font-style: normal; }
+h2 { font-size: 23px; margin-bottom: 12px; } h3 { font-size: 17px; margin: 16px 0 6px; }
+p, ul { margin-bottom: 12px; } ul { padding-left: 20px; }
+.small, .step, .topic { color: var(--dim); font-size: 14px; }
+.question { font-size: 34px; font-weight: 600; text-align: center; margin: 18px 0; }
+input { width: 100%; font: inherit; font-size: 24px; text-align: center; padding: 12px; border-radius: 12px; border: 2px solid #3a4075; background: #10132a; color: var(--text); }
+input:focus { outline: none; border-color: var(--accent); }
+.keys { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin: 10px 0; }
+button { font: inherit; cursor: pointer; border-radius: 10px; border: 1px solid #3a4075; background: #22274a; color: var(--text); padding: 6px 14px; }
+button.primary { display: block; width: 100%; margin-top: 14px; padding: 13px; background: var(--accent); border: 0; color: #fff; font-weight: 600; }
+.error { color: var(--bad); min-height: 1.4em; font-size: 15px; }
+.card { background: #10132a; border: 1px solid #2c3158; border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+.meter { height: 8px; background: #2c3158; border-radius: 8px; overflow: hidden; margin: 8px 0; } .meter i { display: block; height: 100%; background: var(--accent); }
+.seal { text-align: center; border: 2px dashed var(--accent); border-radius: 12px; padding: 10px; margin-bottom: 14px; }
+.seal code { color: var(--dim); font-size: 13px; }
+.hit { color: var(--good); } .miss { color: var(--bad); }
+.stats { display: flex; gap: 10px; } .stats div { flex: 1; text-align: center; } .stats b { display: block; font-size: 26px; }
