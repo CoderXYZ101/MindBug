@@ -58,6 +58,7 @@ These are optimistic: the simulated students follow exactly the rules the model 
 | 2026-12-20 22:47 | Tested the full flow in a browser |
 | 2026-12-20 22:53 | Redesign, clearer start page, homework step checker, exam checklist |
 | 2026-12-20 23:01 | Published to Firebase Hosting |
+| 2026-12-20 23:13 | Dashboard with habit map and practice, photo homework check |
 
 ## AI tools
 

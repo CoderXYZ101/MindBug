@@ -1,6 +1,5 @@
 // Everyday tools: homework step checker, exam self-checks, progress bar, last result.
 (function (MB) {
-  const KEY = 'mindbug-last';
   const checks = {
     split: 'Put x = 1 into both sides. If (1+3)² is not what your answer gives, redo it.',
     straight: 'Is your sum bigger than each positive fraction you added? If not, redo it.',
@@ -23,7 +22,6 @@
   // Before the report: an exam checklist for the habits found, saved on this device only.
   MB.steps.splice(MB.steps.length - 1, 0, async function examCard(s) {
     const found = MB.suspects(s.history).map(x => x[0]);
-    try { localStorage.setItem(KEY, JSON.stringify(found)); } catch (_) {}
     if (!found.length) return;
     MB.screen(`<h2>Your exam checklist</h2><p>Screenshot this and use it before you hand in a paper.</p>` +
       found.map(b => `<div class="card"><h3>${MB.beliefs[b].name}</h3><p>${checks[b]}</p></div>`).join(''));
@@ -41,34 +39,75 @@
     return { ok: [1.7, 2.9, 5.3].every(x => Math.abs(f(x) - g(x)) < 1e-6) };
   };
 
+  // Turn typed or scanned working into one expression per step.
+  MB.lines = text => text.split(/[\n=]/).map(l => l.trim()).filter(Boolean);
+
+  // Repair common reading mistakes: x2 or x"2 really means x^2.
+  MB.clean = text => text.toLowerCase().replace(/[—–]/g, '-')
+    .replace(/["'’‘“”°]+\s*(?=\d)/g, '^').replace(/(x|\))[ \t]*(?=[23](?!\d))/g, '$1^').trim();
+
+  // Load the open-source text reader only when a photo is chosen. It runs on the device.
+  function reader() {
+    if (window.Tesseract) return Promise.resolve();
+    return new Promise((ok, fail) => {
+      const tag = document.createElement('script');
+      tag.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+      tag.onload = ok; tag.onerror = fail;
+      document.head.appendChild(tag);
+    });
+  }
+
   function checker() {
-    MB.screen(`<h2>Check one step</h2><p class="small">Type a line from your homework and your next line. Use x for the letter.</p>
+    MB.screen(`<h2>Check my homework</h2>
+      <label for="photo">1. Add a photo (optional)</label>
+      <input type="file" id="photo" accept="image/*">
+      <img id="preview" alt="Your homework" hidden>
+      <p id="status" class="small" role="status">Printed text reads best. Handwriting is often read wrongly, so check it or just type.</p>
       <form autocomplete="off">
-        <label for="a">The line you started with</label><input id="a" placeholder="(x+3)^2">
-        <label for="b">What you wrote next</label><input id="b" placeholder="x^2+9">
-        <button class="primary">Check it</button>
-      </form><div id="out" role="status"></div><a class="small" href="./">← Back</a>`);
+        <label for="work">2. Your working, one step per line</label>
+        <textarea id="work" rows="5" placeholder="(x+3)^2&#10;x^2+9"></textarea>
+        <p class="small">Type powers as ^ (x^2).</p>
+        <button class="primary">Check my steps</button>
+      </form><div id="out" role="status"></div><a class="small" href="./">← Back to dashboard</a>`);
+    const $ = id => document.getElementById(id);
+    $('photo').onchange = async e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      $('preview').src = URL.createObjectURL(file);
+      $('preview').hidden = false;
+      $('status').textContent = 'Reading your photo on this device…';
+      try {
+        await reader();
+        const result = await window.Tesseract.recognize(file, 'eng');
+        const text = MB.clean(result.data.text);
+        if (text) $('work').value = text;
+        $('status').textContent = text ? 'Check every line below against your photo, especially powers and signs.'
+          : 'I could not read it. Please type your steps.';
+      } catch (_) {
+        $('status').textContent = 'The text reader did not load. Please type your steps.';
+      }
+    };
     document.querySelector('#app form').onsubmit = e => {
       e.preventDefault();
-      const out = document.getElementById('out'), round = n => Math.round(n * 1000) / 1000;
-      try {
-        const r = MB.checkStep(document.getElementById('a').value, document.getElementById('b').value);
-        out.innerHTML = r.ok ? '<div class="card"><h3 class="hit">✓ These two lines are equal.</h3></div>'
-          : `<div class="card"><h3 class="miss">✗ Not equal.</h3><p>${r.x === undefined ? 'They differ for some values of x.'
-              : `${/x/i.test(document.getElementById('a').value + document.getElementById('b').value) ? `When x = ${r.x}, your` : 'Your'} first line is <b>${round(r.a)}</b> but your next line is <b>${round(r.b)}</b>.`}</p></div>`;
-      } catch (_) {
-        out.innerHTML = '<p class="error">I could not read one of the lines. Use x, numbers, + − * / ^ √ and brackets.</p>';
+      const steps = MB.lines($('work').value), round = n => Math.round(n * 1000) / 1000;
+      if (steps.length < 2) { $('out').innerHTML = '<p class="error">Write at least two steps.</p>'; return; }
+      let html = '';
+      for (let i = 1; i < steps.length; i++) {
+        const pair = `Step ${i}: ${steps[i - 1].replace(/</g, '&lt;')} → ${steps[i].replace(/</g, '&lt;')}`;
+        try {
+          const r = MB.checkStep(steps[i - 1], steps[i]);
+          const letter = /x/i.test(steps[i - 1] + steps[i]);
+          html += r.ok ? `<div class="card"><b class="hit">✓ ${pair}</b></div>`
+            : `<div class="card"><b class="miss">✗ ${pair}</b><br>${r.x === undefined ? 'These differ for some values of x.'
+                : `${letter ? `When x = ${r.x}, the` : 'The'} first line is ${round(r.a)} but the next is ${round(r.b)}.`}</div>`;
+        } catch (_) {
+          html += `<div class="card">? ${pair}<br><span class="small">I could not read this step.</span></div>`;
+        }
       }
+      $('out').innerHTML = html;
     };
   }
 
   if (typeof document === 'undefined') return;
-  window.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('checker').onclick = checker;
-    let last = [];
-    try { last = JSON.parse(localStorage.getItem(KEY)) || []; } catch (_) {}
-    const names = last.filter(b => MB.beliefs[b]).map(b => MB.beliefs[b].name);
-    if (names.length) document.getElementById('last').innerHTML =
-      `<div class="card"><h3>Last time on this device</h3><p class="small">${names.join(' · ')}. Run it again to see if it's gone.</p></div>`;
-  });
+  window.addEventListener('DOMContentLoaded', () => { document.getElementById('checker').onclick = checker; });
 })(window.MB = window.MB || {});
