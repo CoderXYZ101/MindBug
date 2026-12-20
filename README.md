@@ -24,6 +24,7 @@ Building window: 20 Dec 2026, 22:30 IST to 27 Dec 2026, 22:30 IST.
 | 2026-12-20 22:45 | Piece 1: question screen, answer reader, integer questions |
 | 2026-12-20 22:46 | Piece 2: MindBug AI diagnosis (Bayesian model, adaptive questions) |
 | 2026-12-20 22:46 | Piece 3: sealed prediction with a SHA-256 fingerprint |
+| 2026-12-20 22:46 | Piece 4: fractions, powers and roots, algebra |
 
 ## AI tools
 
