@@ -79,3 +79,9 @@ summary { cursor: pointer; color: var(--blue); }
   main::before { display: none; } .hero, .steps { grid-template-columns: 1fr; } h1 { font-size: 40px; line-height: 48px; } nav span { display: none; } .question { font-size: 28px; line-height: 48px; }
 }
 @media print { body { background: #fff; } header, .noprint { display: none !important; } main { box-shadow: none; background: #fff; padding: 0; } main::before { display: none; } }
+.claim { font-size: 30px; line-height: 64px; color: var(--blue); text-align: center; }
+.choices { display: flex; gap: 14px; justify-content: center; margin: 8px 0 16px; }
+#game p[role=status] { text-align: center; min-height: 32px; }
+.flip .back, .flip.open .front { display: none; } .flip.open .back { display: block; } .flip small { font-size: 15px; }
+.padhead { display: flex; justify-content: space-between; align-items: center; margin-top: 32px; }
+.pad { width: 100%; height: auto; border: 2px dashed #8b90b0; border-radius: 6px; background: #ffffffb0; touch-action: none; cursor: crosshair; }
