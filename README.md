@@ -22,6 +22,7 @@ Building window: 20 Dec 2026, 22:30 IST to 27 Dec 2026, 22:30 IST.
 |---|---|
 | 2026-12-20 21:11 | Planning only, before the building window. This README created. No code written. |
 | 2026-12-20 22:45 | Piece 1: question screen, answer reader, integer questions |
+| 2026-12-20 22:46 | Piece 2: MindBug AI diagnosis (Bayesian model, adaptive questions) |
 
 ## AI tools
 
