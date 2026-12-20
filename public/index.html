@@ -3,24 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MindBug: find the rule behind your mistakes</title>
+  <title>MindBug: stop losing marks to the same maths mistake</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header><span class="logo">Mind<b>Bug</b></span></header>
+  <header><a class="logo" href="./"><span aria-hidden="true">🐞</span>Mind<b>Bug</b></a></header>
   <main id="app">
-    <h1>Your mistakes follow a rule.<br><em>MindBug finds it.</em></h1>
-    <p>Answer a few maths questions. Type what you really think, without a calculator.</p>
-    <button id="start" class="primary">Start</button>
-    <p class="small">Runs on your device. No sign-up. Nothing is uploaded.</p>
-    <h3>How it works</h3>
-    <ol class="small">
-      <li>12 questions, each chosen to test the rules it is least sure about.</li>
-      <li>A Bayesian model estimates which wrong rule you follow.</li>
-      <li>It seals your next answer, often in a topic where it has not tested that rule.</li>
-      <li>A short lesson and a retest to break the habit.</li>
-    </ol>
-    <p class="small">In a test with 100 simulated students (not real people, 8% random slips), the next-answer prediction hit 88% of the time.</p>
+    <h1>Stop losing marks to the <mark>same mistake</mark>.</h1>
+    <p class="lead">MindBug finds the wrong habit behind your maths errors, then helps you fix it before your exam. About 5 minutes.</p>
+
+    <div class="demo">
+      <p>You write <span class="ink">(x + 3)² = x² + 9</span></p>
+      <p>MindBug says: <b>you're doing it to each part separately.</b></p>
+      <p>So you might also write <span class="ink">√(9 + 16) = 7</span> <span class="small">(it's 5)</span></p>
+    </div>
+
+    <button id="start" class="primary">Find my mistake →</button>
+    <button id="checker" class="secondary">Check one step of my homework</button>
+    <div id="last"></div>
+
+    <h2>What you get</h2>
+    <div class="steps">
+      <div><b>1</b><h3>Answer 12</h3><p>Short questions. No marks shown until the end.</p></div>
+      <div><b>2</b><h3>See your habit</h3><p>With your own answers as proof, and a sealed prediction to test it.</p></div>
+      <div><b>3</b><h3>Fix it</h3><p>A 10-second self-check to use in exams, and a retest.</p></div>
+    </div>
+    <p class="small">Runs on your device. No sign-up. Nothing is uploaded. In a test with 100 simulated students (not real people), the next-answer prediction hit 88% of the time.</p>
   </main>
   <script src="js/expr.js"></script>
   <script src="js/questions.js"></script>
@@ -30,5 +38,6 @@
   <script src="js/predict.js"></script>
   <script src="js/cross.js"></script>
   <script src="js/lessons.js"></script>
+  <script src="js/extras.js"></script>
 </body>
 </html>

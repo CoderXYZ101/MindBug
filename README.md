@@ -54,6 +54,7 @@ These are optimistic: the simulated students follow exactly the rules the model 
 | 2026-12-20 22:46 | Piece 5: cross-topic prediction |
 | 2026-12-20 22:47 | Piece 6: fix-it lessons, retest, report and simulated accuracy test |
 | 2026-12-20 22:47 | Tested the full flow in a browser |
+| 2026-12-20 22:53 | Redesign, clearer start page, homework step checker, exam checklist |
 
 ## AI tools
 
